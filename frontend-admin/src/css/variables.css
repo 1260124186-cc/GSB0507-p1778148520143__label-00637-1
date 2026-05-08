@@ -1,0 +1,98 @@
+:root {
+  /* Brand Colors - 使用蓝色系，避免紫色主背景 */
+  --primary-color: #2563eb; /* Blue 600 */
+  --primary-hover: #1d4ed8; /* Blue 700 */
+  --primary-active: #1e40af; /* Blue 800 */
+  --primary-light: #dbeafe; /* Blue 100 */
+  --text-on-primary: #ffffff;
+
+  /* Functional Colors */
+  --success-color: #10b981; /* Green 500 */
+  --success-bg: #d1fae5; /* Green 100 */
+  --warning-color: #f59e0b; /* Amber 500 */
+  --warning-bg: #fef3c7; /* Amber 100 */
+  --error-color: #ef4444; /* Red 500 */
+  --error-bg: #fee2e2; /* Red 100 */
+  --info-color: #3b82f6; /* Blue 500 */
+  --info-bg: #dbeafe; /* Blue 100 */
+
+  /* Neutral Colors - 明确的视觉分层 */
+  --text-main: #111827;      /* Gray 900 - 主文本 */
+  --text-secondary: #4b5563; /* Gray 600 - 次要文本 */
+  --text-tertiary: #6b7280;  /* Gray 500 - 辅助文本 */
+  --text-placeholder: #9ca3af; /* Gray 400 - 占位符 */
+  --text-disabled: #d1d5db;  /* Gray 300 - 禁用状态 */
+
+  --border-color: #e5e7eb;   /* Gray 200 - 边框 */
+  --border-light: #f3f4f6;   /* Gray 100 - 浅边框 */
+
+  /* 背景色系统 - 参考 Element Plus，确保视觉分层更明显 */
+  --bg-body: #f5f7fa;        /* Element Plus 主背景色 - 更明显的灰色 */
+  --bg-surface: #ffffff;      /* White - 卡片/表面背景 */
+  --bg-surface-secondary: #fafafa; /* 次要表面背景 - 用于区分模块 */
+  --bg-hover: #f5f7fa;        /* Element Plus 悬停背景 */
+  --bg-active: #ecf5ff;       /* Element Plus 激活背景 - 浅蓝色 */
+  --bg-sidebar: #ffffff;      /* White - 侧边栏背景 */
+  --bg-header: #ffffff;       /* White - 头部背景 */
+  --bg-card-alt: #fafbfc;    /* 卡片替代背景 - 用于区分不同模块 */
+
+  /* Spacing System (8px Grid) - 统一间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Borders & Radius - 统一圆角 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows (Elevation) - 三级阴影系统用于视觉分层 */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Typography - 明确的字体层级 */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-family-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+
+  /* 字体大小层级 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+
+  /* 行高层级 */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* 字重 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Z-index 层级 */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 9999;
+}

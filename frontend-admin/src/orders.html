@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="订单管理 - 订单贷 Demo">
+    <title>订单管理 - 订单贷 Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">贷</div>
+                <div class="sidebar-logo-text">订单贷</div>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-item-icon">📊</span>
+                    <span>概览 Dashboard</span>
+                </a>
+                <a href="orders.html" class="nav-item active">
+                    <span class="nav-item-icon">📄</span>
+                    <span>订单管理</span>
+                </a>
+                <a href="apply.html" class="nav-item">
+                    <span class="nav-item-icon">💰</span>
+                    <span>额度申请</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-item-icon">⚙️</span>
+                    <span>设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="page-title">订单管理</h1>
+                        <p class="page-subtitle">查看和管理所有借款订单</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-primary" id="export-btn">
+                            <span>📥</span>
+                            <span>导出订单</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Filter Section -->
+            <div class="card mb-xl">
+                <div class="card-header">
+                    <span>🔍 筛选条件</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-4 grid-gap-md">
+                        <div class="form-group">
+                            <label class="form-label">订单状态</label>
+                            <select class="form-select" id="status-filter">
+                                <option value="">全部状态</option>
+                                <option value="pending">待审核</option>
+                                <option value="approved">已放款</option>
+                                <option value="rejected">已拒绝</option>
+                                <option value="repaying">还款中</option>
+                                <option value="completed">已完成</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">订单号</label>
+                            <input type="text" class="form-input" placeholder="请输入订单号" id="order-id-filter">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">客户名称</label>
+                            <input type="text" class="form-input" placeholder="请输入客户名称" id="customer-filter">
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                            <button class="btn btn-primary" style="width: 100%;" id="search-btn">
+                                <span>🔍</span>
+                                <span>搜索</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="card">
+                <div class="card-header">
+                    <span>📋 订单列表</span>
+                    <div class="flex items-center gap-sm">
+                        <span class="page-subtitle" style="font-size: 12px;">共 5 条记录</span>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>订单号</th>
+                                    <th>客户名称</th>
+                                    <th>申请金额</th>
+                                    <th>借款期限</th>
+                                    <th>申请时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="OD2026012201">
+                                    <td class="mono">OD2026012201</td>
+                                    <td>杭州科技有点公司</td>
+                                    <td>¥ 12,000.00</td>
+                                    <td>3 个月</td>
+                                    <td>2026-01-22 10:30</td>
+                                    <td><span class="badge badge-success">已放款</span></td>
+                                    <td>
+                                        <button class="btn btn-ghost btn-sm action-btn">详情</button>
+                                        <button class="btn btn-ghost btn-sm action-btn">下载</button>
+                                    </td>
+                                </tr>
+                                <tr data-id="OD2026012202">
+                                    <td class="mono">OD2026012202</td>
+                                    <td>上海贸易集团</td>
+                                    <td>¥ 500,000.00</td>
+                                    <td>6 个月</td>
+                                    <td>2026-01-22 09:15</td>
+                                    <td><span class="badge badge-warning">待审核</span></td>
+                                    <td>
+                                        <button class="btn btn-ghost btn-sm action-btn">详情</button>
+                                        <button class="btn btn-ghost btn-sm action-btn">审核</button>
+                                    </td>
+                                </tr>
+                                <tr data-id="OD2026012203">
+                                    <td class="mono">OD2026012203</td>
+                                    <td>深圳制造有限公司</td>
+                                    <td>¥ 80,000.00</td>
+                                    <td>12 个月</td>
+                                    <td>2026-01-21 16:45</td>
+                                    <td><span class="badge badge-success">已放款</span></td>
+                                    <td>
+                                        <button class="btn btn-ghost btn-sm action-btn">详情</button>
+                                        <button class="btn btn-ghost btn-sm action-btn">下载</button>
+                                    </td>
+                                </tr>
+                                <tr data-id="OD2026012204">
+                                    <td class="mono">OD2026012204</td>
+                                    <td>北京科技发展有限公司</td>
+                                    <td>¥ 200,000.00</td>
+                                    <td>6 个月</td>
+                                    <td>2026-01-21 14:20</td>
+                                    <td><span class="badge badge-error">已拒绝</span></td>
+                                    <td>
+                                        <button class="btn btn-ghost btn-sm action-btn">详情</button>
+                                        <button class="btn btn-ghost btn-sm action-btn">查看原因</button>
+                                    </td>
+                                </tr>
+                                <tr data-id="OD2026012205">
+                                    <td class="mono">OD2026012205</td>
+                                    <td>广州贸易有限公司</td>
+                                    <td>¥ 150,000.00</td>
+                                    <td>3 个月</td>
+                                    <td>2026-01-20 11:30</td>
+                                    <td><span class="badge badge-info">还款中</span></td>
+                                    <td>
+                                        <button class="btn btn-ghost btn-sm action-btn">详情</button>
+                                        <button class="btn btn-ghost btn-sm action-btn">还款记录</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="order-detail-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">订单详情</h2>
+                <button class="modal-close" id="close-order-modal" aria-label="关闭">
+                    <span>×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="order-detail-content">
+                <!-- 内容将通过JavaScript动态填充 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="download-order-btn">下载订单</button>
+                <button class="btn btn-ghost" id="close-order-modal-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 设置当前日期
+        document.addEventListener('DOMContentLoaded', () => {
+            // 移除这个阻止所有按钮事件的代码，让 app.js 中的事件处理正常工作
+        });
+    </script>
+</body>
+</html>

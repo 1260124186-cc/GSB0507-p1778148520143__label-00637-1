@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="订单贷 Demo - 高保真前端原型演示">
+    <title>订单贷 Demo - 原型演示</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">贷</div>
+                <div class="sidebar-logo-text">订单贷</div>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item active">
+                    <span class="nav-item-icon">📊</span>
+                    <span>概览 Dashboard</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-item-icon">📄</span>
+                    <span>订单管理</span>
+                </a>
+                <a href="apply.html" class="nav-item">
+                    <span class="nav-item-icon">💰</span>
+                    <span>额度申请</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-item-icon">⚙️</span>
+                    <span>设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="page-title">欢迎回来, Admin</h1>
+                        <p class="page-subtitle">今天是 <span id="current-date"></span>，准备好处理新订单了吗？</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; overflow: hidden;" title="用户头像" aria-label="用户菜单">
+                            <img src="https://picsum.photos/40/40?random=1" alt="用户头像" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-primary">
+                    <div class="stat-card-header">
+                        <div class="stat-label">可用额度</div>
+                        <div class="stat-card-icon">💰</div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">¥ 150,000</div>
+                        <div class="stat-change positive">
+                            <span class="change-icon">↑</span>
+                            <span class="change-text">较上月 +5%</span>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-footer-text">总额度: ¥ 500,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-success">
+                    <div class="stat-card-header">
+                        <div class="stat-label">总借款订单</div>
+                        <div class="stat-card-icon">📊</div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">1,284</div>
+                        <div class="stat-change positive">
+                            <span class="change-icon">↑</span>
+                            <span class="change-text">本月新增 23 单</span>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-footer-text">累计金额: ¥ 8,520,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-warning">
+                    <div class="stat-card-header">
+                        <div class="stat-label">待审核</div>
+                        <div class="stat-card-icon">⏰</div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">12</div>
+                        <div class="stat-change">
+                            <span class="badge badge-warning">需关注</span>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-footer-text">平均审核时长: 2.5 小时</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Quick Apply Form (2/3 width) -->
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <span>💰 快速额度申请</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="apply-form">
+                            <div class="grid grid-cols-2 grid-gap-md">
+                                <div class="form-group">
+                                    <label class="form-label required">申请金额 (¥)</label>
+                                    <input
+                                        type="number"
+                                        id="amount-input"
+                                        class="form-input"
+                                        placeholder="请输入金额，例如 50000"
+                                        min="10000"
+                                        step="1000"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">借款期限</label>
+                                    <select id="term-select" class="form-select" required>
+                                        <option value="">请选择期限</option>
+                                        <option value="3">3 个月</option>
+                                        <option value="6">6 个月</option>
+                                        <option value="12">12 个月</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">借款用途</label>
+                                <input
+                                    type="text"
+                                    id="purpose-textarea"
+                                    class="form-input"
+                                    placeholder="例如：采购原材料、支付货款等"
+                                    minlength="2"
+                                    maxlength="500"
+                                    required
+                                >
+                            </div>
+                            <div class="flex justify-between items-center mt-lg">
+                                <span class="page-subtitle" style="font-size: 12px;">预计审核时间：2小时</span>
+                                <button type="submit" id="apply-btn" class="btn btn-primary">
+                                    立即申请
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Activity (1/3 width) -->
+                <div class="card">
+                    <div class="card-header">
+                        <span>📋 最近动态</span>
+                    </div>
+                    <div class="card-body">
+                        <ul id="recent-activity-list" class="flex flex-col gap-md">
+                            <li class="activity-item">
+                                <span class="activity-dot activity-dot-success"></span>
+                                <div class="activity-content">
+                                    <div class="activity-title">额度获批</div>
+                                    <div class="activity-time">2分钟前</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <span class="activity-dot activity-dot-warning"></span>
+                                <div class="activity-content">
+                                    <div class="activity-title">资料审核中</div>
+                                    <div class="activity-time">1小时前</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <span class="activity-dot activity-dot-info"></span>
+                                <div class="activity-content">
+                                    <div class="activity-title">提交新申请</div>
+                                    <div class="activity-time">昨日</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <span>📄 最近订单</span>
+                    <a href="orders.html" class="btn btn-ghost btn-sm">查看全部 →</a>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="data-table">
+                        <table id="recent-orders-table">
+                            <thead>
+                                <tr>
+                                    <th>订单号</th>
+                                    <th>客户名称</th>
+                                    <th>金额</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="OD2026012201">
+                                    <td class="mono">OD2026012201</td>
+                                    <td>杭州科技有点公司</td>
+                                    <td>¥ 12,000.00</td>
+                                    <td><span class="badge badge-success">已放款</span></td>
+                                    <td><button class="btn btn-ghost btn-sm action-btn">详情</button></td>
+                                </tr>
+                                <tr data-id="OD2026012202">
+                                    <td class="mono">OD2026012202</td>
+                                    <td>上海贸易集团</td>
+                                    <td>¥ 500,000.00</td>
+                                    <td><span class="badge badge-warning">审核中</span></td>
+                                    <td><button class="btn btn-ghost btn-sm action-btn">详情</button></td>
+                                </tr>
+                                <tr data-id="OD2026012203">
+                                    <td class="mono">OD2026012203</td>
+                                    <td>深圳制造有限公司</td>
+                                    <td>¥ 80,000.00</td>
+                                    <td><span class="badge badge-success">已放款</span></td>
+                                    <td><button class="btn btn-ghost btn-sm action-btn">详情</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="order-detail-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">订单详情</h2>
+                <button class="modal-close" id="close-order-modal" aria-label="关闭">
+                    <span>×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="order-detail-content">
+                <!-- 内容将通过JavaScript动态填充 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="download-order-btn">下载订单</button>
+                <button class="btn btn-ghost" id="close-order-modal-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 设置当前日期
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('current-date');
+            if (dateElement) {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+                const weekday = weekdays[now.getDay()];
+                dateElement.textContent = `${year}年${month}月${day}日 星期${weekday}`;
+            }
+
+            // 表单提交处理
+            const form = document.getElementById('apply-form');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // 实际的提交逻辑在 app.js 中的 initApplyButton 处理
+                    const applyBtn = document.getElementById('apply-btn');
+                    if (applyBtn) {
+                        applyBtn.click();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

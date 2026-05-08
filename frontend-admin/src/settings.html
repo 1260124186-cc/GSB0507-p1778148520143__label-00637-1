@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="设置 - 订单贷 Demo">
+    <title>设置 - 订单贷 Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">贷</div>
+                <div class="sidebar-logo-text">订单贷</div>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-item-icon">📊</span>
+                    <span>概览 Dashboard</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-item-icon">📄</span>
+                    <span>订单管理</span>
+                </a>
+                <a href="apply.html" class="nav-item">
+                    <span class="nav-item-icon">💰</span>
+                    <span>额度申请</span>
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <span class="nav-item-icon">⚙️</span>
+                    <span>设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="page-title">系统设置</h1>
+                        <p class="page-subtitle">管理账户和通知设置</p>
+                    </div>
+                    <div class="page-header-actions">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Container -->
+            <div class="card settings-container">
+                <!-- Settings Tabs -->
+                <div class="settings-tabs-header">
+                    <button class="settings-tab active" data-tab="profile">
+                        <span class="tab-icon">👤</span>
+                        <span>账户信息</span>
+                    </button>
+                    <button class="settings-tab" data-tab="notification">
+                        <span class="tab-icon">🔔</span>
+                        <span>通知设置</span>
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="settings-tab-content-wrapper">
+                    <!-- Profile Tab -->
+                    <div class="settings-tab-content active" id="tab-profile">
+                        <div class="card mb-xl" style="box-shadow: none; border: none;">
+                    <div class="card-header">
+                        <span>基本信息</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="profile-form">
+                            <div class="grid grid-cols-2 grid-gap-md">
+                                <div class="form-group">
+                                    <label class="form-label required">企业名称</label>
+                                    <input type="text" class="form-input" value="杭州科技有点公司" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">统一社会信用代码</label>
+                                    <input type="text" class="form-input" value="91330100MA28ABC123" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">联系人姓名</label>
+                                    <input type="text" class="form-input" value="张三" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">联系电话</label>
+                                    <input type="tel" class="form-input" value="13800138000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">电子邮箱</label>
+                                    <input type="email" class="form-input" value="admin@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">注册地址</label>
+                                    <input type="text" class="form-input" value="杭州市西湖区文三路123号">
+                                </div>
+                            </div>
+                            <div class="flex justify-end mt-lg">
+                                <button type="submit" class="btn btn-primary" id="save-profile-btn">
+                                    <span>💾</span>
+                                    <span>保存修改</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>📄 企业资质</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="qualifications-grid">
+                            <div class="qualification-item">
+                                <div class="qualification-icon">📜</div>
+                                <div class="qualification-content">
+                                    <div class="qualification-title">营业执照</div>
+                                    <div class="qualification-status">
+                                        <span class="badge badge-success">已认证</span>
+                                        <span class="qualification-date">2026-01-15</span>
+                                    </div>
+                                    <div class="qualification-code">统一社会信用代码: 91330100MA28ABC123</div>
+                                </div>
+                            </div>
+                            <div class="qualification-item">
+                                <div class="qualification-icon">🆔</div>
+                                <div class="qualification-content">
+                                    <div class="qualification-title">法人身份证</div>
+                                    <div class="qualification-status">
+                                        <span class="badge badge-success">已认证</span>
+                                        <span class="qualification-date">2026-01-15</span>
+                                    </div>
+                                    <div class="qualification-code">姓名: 张三 · 有效期至: 2030-12-31</div>
+                                </div>
+                            </div>
+                            <div class="qualification-item">
+                                <div class="qualification-icon">🏦</div>
+                                <div class="qualification-content">
+                                    <div class="qualification-title">银行开户许可证</div>
+                                    <div class="qualification-status">
+                                        <span class="badge badge-success">已认证</span>
+                                        <span class="qualification-date">2026-01-15</span>
+                                    </div>
+                                    <div class="qualification-code">开户银行: 中国工商银行 · 账号: ****1234</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+
+                    <!-- Notification Tab -->
+                    <div class="settings-tab-content" id="tab-notification" style="display: none;">
+                        <div class="card" style="box-shadow: none; border: none;">
+                    <div class="card-header">
+                        <span>通知偏好</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="flex flex-col gap-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div style="font-weight: 500; margin-bottom: 4px;">订单状态变更通知</div>
+                                    <div class="page-subtitle" style="font-size: 12px;">当订单状态发生变化时发送通知</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div style="font-weight: 500; margin-bottom: 4px;">额度审批通知</div>
+                                    <div class="page-subtitle" style="font-size: 12px;">额度申请审核结果通知</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div style="font-weight: 500; margin-bottom: 4px;">还款提醒</div>
+                                    <div class="page-subtitle" style="font-size: 12px;">还款日前 3 天发送提醒</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div style="font-weight: 500; margin-bottom: 4px;">系统公告</div>
+                                    <div class="page-subtitle" style="font-size: 12px;">接收系统重要公告和更新</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-end mt-lg">
+                            <button class="btn btn-primary" id="save-notification-btn">
+                                <span>💾</span>
+                                <span>保存设置</span>
+                            </button>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+
+                    </div>
+            </div>
+        </main>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tab 切换功能
+            const tabs = document.querySelectorAll('.settings-tab');
+            const tabContents = document.querySelectorAll('.settings-tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.dataset.tab;
+
+                    // 移除所有 active 状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => {
+                        content.style.display = 'none';
+                        content.classList.remove('active');
+                    });
+
+                    // 添加当前 active 状态
+                    tab.classList.add('active');
+                    const targetContent = document.getElementById(`tab-${targetTab}`);
+                    if (targetContent) {
+                        targetContent.style.display = 'block';
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+
+            // 表单提交处理
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Toast 提示会在 app.js 中统一处理
+                });
+            });
+        });
+    </script>
+</body>
+</html>

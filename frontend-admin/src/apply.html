@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="额度申请 - 订单贷 Demo">
+    <title>额度申请 - 订单贷 Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">贷</div>
+                <div class="sidebar-logo-text">订单贷</div>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-item-icon">📊</span>
+                    <span>概览 Dashboard</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-item-icon">📄</span>
+                    <span>订单管理</span>
+                </a>
+                <a href="apply.html" class="nav-item active">
+                    <span class="nav-item-icon">💰</span>
+                    <span>额度申请</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-item-icon">⚙️</span>
+                    <span>设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="page-title">额度申请</h1>
+                        <p class="page-subtitle">提交新的借款额度申请</p>
+                    </div>
+                    <div class="page-header-actions">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Application Form -->
+            <div class="apply-form-grid">
+                <!-- Main Form (2/3 width) -->
+                <div class="card apply-form-card">
+                    <div class="card-header">
+                        <span>📝 申请信息</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="apply-form">
+                            <div class="form-group">
+                                <label class="form-label required">申请金额 (¥)</label>
+                                <input
+                                    type="number"
+                                    class="form-input"
+                                    placeholder="请输入申请金额，最低 10,000 元"
+                                    min="10000"
+                                    step="1000"
+                                    required
+                                    id="amount-input"
+                                >
+                                <div class="page-subtitle" style="font-size: 12px; margin-top: 4px;">
+                                    可用额度：¥ 150,000.00
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 grid-gap-md">
+                                <div class="form-group">
+                                    <label class="form-label required">借款期限</label>
+                                    <select class="form-select" required id="term-select">
+                                        <option value="">请选择期限</option>
+                                        <option value="3">3 个月</option>
+                                        <option value="6">6 个月</option>
+                                        <option value="12">12 个月</option>
+                                        <option value="24">24 个月</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">还款方式</label>
+                                    <select class="form-select" required id="repay-method">
+                                        <option value="">请选择还款方式</option>
+                                        <option value="equal">等额本息</option>
+                                        <option value="principal">等额本金</option>
+                                        <option value="interest">先息后本</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">借款用途</label>
+                                <textarea
+                                    class="form-input"
+                                    rows="4"
+                                    placeholder="请详细说明借款用途，例如：采购原材料、支付货款、扩大生产等"
+                                    required
+                                    id="purpose-textarea"
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">备注说明</label>
+                                <textarea
+                                    class="form-input"
+                                    rows="3"
+                                    placeholder="其他需要说明的信息（选填）"
+                                    id="remark-textarea"
+                                ></textarea>
+                            </div>
+
+                            <div class="flex justify-between items-center mt-lg">
+                                <div class="page-subtitle" style="font-size: 12px;">
+                                    <div>预计审核时间：2-4 小时</div>
+                                    <div style="margin-top: 4px;">审核通过后，资金将在 1 个工作日内到账</div>
+                                </div>
+                                <button type="submit" id="apply-btn" class="btn btn-primary btn-lg">
+                                    <span>✓</span>
+                                    <span>提交申请</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Info Card (1/3 width) -->
+                <div class="card apply-info-card apply-info-card-expanded">
+                    <div class="card-header">
+                        <span>📖 申请须知</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="flex flex-col gap-md">
+                            <div class="info-section info-section-compact">
+                                <div class="info-section-title">
+                                    <span class="info-icon">📋</span>
+                                    <span>申请条件</span>
+                                </div>
+                                <ul class="info-list">
+                                    <li>企业注册满 1 年，且经营状况良好</li>
+                                    <li>年营业额 ≥ 100 万元，有稳定收入来源</li>
+                                    <li>无不良信用记录，征信良好</li>
+                                    <li>提供必要资质证明文件</li>
+                                </ul>
+                            </div>
+                            <div class="info-section info-section-compact">
+                                <div class="info-section-title">
+                                    <span class="info-icon">💰</span>
+                                    <span>额度说明</span>
+                                </div>
+                                <ul class="info-list">
+                                    <li>单笔申请金额：10,000 - 500,000 元</li>
+                                    <li>年化利率范围：6.5% - 12%（根据资质评估）</li>
+                                    <li>放款时间：审核通过后 1 个工作日内到账</li>
+                                    <li>还款方式：支持等额本息、等额本金、先息后本</li>
+                                </ul>
+                            </div>
+                            <div class="info-section info-section-compact">
+                                <div class="info-section-title">
+                                    <span class="info-icon">⚠️</span>
+                                    <span>注意事项</span>
+                                </div>
+                                <ul class="info-list">
+                                    <li>请如实填写申请信息，虚假信息将影响审核结果</li>
+                                    <li>提交后无法修改，请仔细核对所有信息</li>
+                                    <li>审核期间请保持联系方式畅通</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Applications -->
+            <div class="card mt-xl">
+                <div class="card-header">
+                    <span>📋 最近申请记录</span>
+                    <a href="orders.html" class="btn btn-ghost btn-sm">查看全部 →</a>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="data-table">
+                        <table id="recent-applications-table">
+                            <thead>
+                                <tr>
+                                    <th>申请时间</th>
+                                    <th>申请金额</th>
+                                    <th>借款期限</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-order-id="OD202601221430">
+                                    <td>2026-01-22 14:30</td>
+                                    <td>¥ 50,000.00</td>
+                                    <td>6 个月</td>
+                                    <td><span class="badge badge-warning">审核中</span></td>
+                                    <td><button class="btn btn-ghost btn-sm action-btn recent-detail-btn" data-order-id="OD202601221430">查看详情</button></td>
+                                </tr>
+                                <tr data-order-id="OD202601201015">
+                                    <td>2026-01-20 10:15</td>
+                                    <td>¥ 100,000.00</td>
+                                    <td>12 个月</td>
+                                    <td><span class="badge badge-success">已放款</span></td>
+                                    <td><button class="btn btn-ghost btn-sm action-btn recent-detail-btn" data-order-id="OD202601201015">查看详情</button></td>
+                                </tr>
+                                <tr data-order-id="OD202601181645">
+                                    <td>2026-01-18 16:45</td>
+                                    <td>¥ 30,000.00</td>
+                                    <td>3 个月</td>
+                                    <td><span class="badge badge-success">已放款</span></td>
+                                    <td><button class="btn btn-ghost btn-sm action-btn recent-detail-btn" data-order-id="OD202601181645">查看详情</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="order-detail-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">订单详情</h2>
+                <button class="modal-close" id="close-order-modal" aria-label="关闭">
+                    <span>×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="order-detail-content">
+                <!-- 内容将通过JavaScript动态填充 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="download-order-btn">下载订单</button>
+                <button class="btn btn-ghost" id="close-order-modal-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 表单提交处理
+            const form = document.getElementById('apply-form');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const applyBtn = document.getElementById('apply-btn');
+                    if (applyBtn) {
+                        applyBtn.click();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
